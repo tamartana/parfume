@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Essence Mayfair | London Niche Perfumery</title>
+  <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-nino-elite-cond/css/bpg-nino-elite-cond.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #0a0908;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(163, 126, 44, 0.07) 0%, transparent 50%);
+      color: #ede6d6;
+      font-family: 'Cormorant Garamond', 'Noto Serif Georgian', serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ნავიგაცია */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(10, 9, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #d4af37;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: #b8ad96;
+      font-weight: 400;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #ede6d6;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 17px;
+      letter-spacing: 0.8px;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+    .cart-btn {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+    }
+    .cart-btn:hover {
+      background: #d4af37;
+      color: #0a0908;
+    }
+    .cart-badge {
+      background: #d4af37;
+      color: #0a0908;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 12px;
+    }
+    .cart-btn:hover .cart-badge {
+      background: #0a0908;
+      color: #d4af37;
+    }
+    .lang-switch {
+      display: flex;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #b8ad96;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .lang-btn.active {
+      background: #d4af37;
+      color: #0a0908;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 6%;
+    }
+
+    /* მთავარი სექცია */
+    .hero {
+      padding: 80px 0 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+      position: relative;
+    }
+    .hero-text {
+      max-width: 580px;
+    }
+    .london-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #d4af37;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 46px;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .hero h1 span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: #d4af37;
+      font-weight: 400;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #b8ad96;
+      margin-bottom: 34px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      background: #d4af37;
+      color: #0a0908;
+      border: 1.5px solid #d4af37;
+      padding: 12px 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: transparent;
+      color: #d4af37;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #ede6d6;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      padding: 12px 26px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: #d4af37;
+      color: #d4af37;
+    }
+
+    /* ანიმირებული ბროლის ფლაკონი */
+    .flacon-visual {
+      width: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .mist-dot {
+      animation: floatMist 4s infinite ease-in-out;
+    }
+    .m1 { animation-delay: 0s; }
+    .m2 { animation-delay: 1.2s; }
+    .m3 { animation-delay: 2.4s; }
+    @keyframes floatMist {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-18px) scale(1.3); opacity: 0.9; }
+    }
+
+    section {
+      padding: 75px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+    .section-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #d4af37;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* სურნელის ალქიმიკოსი */
+    .alchemist-box {
+      background: #12100e;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 40px 32px;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .accord-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .accord-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #ede6d6;
+      padding: 10px 20px;
+      font-family: 'Cormorant Garamond', 'Noto Serif Georgian', serif;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .accord-btn:hover, .accord-btn.active {
+      background: #d4af37;
+      color: #0a0908;
+      font-weight: 600;
+    }
+    .alchemist-result {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed rgba(212, 175, 55, 0.5);
+      padding: 24px;
+      display: none;
+    }
+    .alchemist-result.visible { display: block; }
+
+    /* კოლექცია */
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .flt-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #b8ad96;
+      padding: 7px 20px;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .flt-btn.active, .flt-btn:hover {
+      background: #d4af37;
+      color: #0a0908;
+      font-weight: 700;
+    }
+    .perfume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 28px;
+    }
+    .perfume-card {
+      background: #12100e;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .perfume-card:hover {
+      transform: translateY(-6px);
+      border-color: #d4af37;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+    .notes-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #d4af37;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .perfume-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .perfume-card p {
+      font-size: 16px;
+      color: #b8ad96;
+      margin-bottom: 22px;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 14px;
+    }
+    .price {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #d4af37;
+    }
+    .add-btn {
+      background: transparent;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 6px 14px;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .add-btn:hover {
+      background: #d4af37;
+      color: #0a0908;
+      font-weight: 700;
+    }
+
+    /* ფლაკონზე გრავირების სიმულატორი */
+    .engraving-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      background: #12100e;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 40px;
+      align-items: center;
+    }
+    .engraving-controls label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #d4af37;
+      margin-bottom: 8px;
+    }
+    .engraving-controls select, .engraving-controls input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      background: #0a0908;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #ffffff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      outline: none;
+    }
+    .bottle-preview {
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, #0a0908 75%);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* მცურავი კალათა */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      display: none;
+    }
+    .cart-overlay.open { display: block; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 92vw;
+      height: 100vh;
+      background: #12100e;
+      border-left: 1px solid #d4af37;
+      z-index: 210;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s ease;
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 12px;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    }
+    .qty-btn {
+      background: #0a0908;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+    .cart-footer input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #0a0908;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: #b8ad96;
+      font-size: 15px;
+    }
+    footer span { color: #d4af37; }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .flacon-visual { width: 300px; }
+      .engraving-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">L'ESSENCE <span>Mayfair</span></div>
+    <div class="nav-right">
+      <nav>
+        <a href="#alchemist" id="nav-alc">Scent Alchemist</a>
+        <a href="#collection" id="nav-col">Fragrances</a>
+        <a href="#engraving" id="nav-eng">Bespoke Engraving</a>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>✨</span> <span id="cartLbl">Bag</span> <span class="cart-badge" id="cartCount">0</span>
+      </button>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setPerfumeLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ka" onclick="setPerfumeLang('ka')">KA</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div class="hero-text">
+        <div class="london-tag" id="hero-tag">24 Mount Street • Mayfair, London</div>
+        <h1 id="hero-title">Haute Parfumerie <span>Crafted in London</span></h1>
+        <p id="hero-desc">Rare botanical extracts, aged oud, and hand-poured crystal flacons. Discover signature fragrances composed for enduring elegance.</p>
+        <div class="hero-btns">
+          <a href="#collection" class="btn-gold" id="hero-btn1">Explore Collection</a>
+          <a href="#engraving" class="btn-outline" id="hero-btn2">Personalise Flacon</a>
+        </div>
+      </div>
+
+      <!-- ბროლის სუნამოს ფლაკონის ანიმირებული ილუსტრაცია -->
+      <div class="flacon-visual">
+        <svg viewBox="0 0 360 400" width="100%" fill="none">
+          <defs>
+            <linearGradient id="amberLiquid" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#7c5816" stop-opacity="0.75"/>
+            </linearGradient>
+          </defs>
+          <!-- ოქროსფერი არომატის ნაწილაკები -->
+          <circle class="mist-dot m1" cx="130" cy="95" r="3" fill="#d4af37"/>
+          <circle class="mist-dot m2" cx="230" cy="80" r="4" fill="#f3e5ab"/>
+          <circle class="mist-dot m3" cx="180" cy="60" r="2.5" fill="#d4af37"/>
+
+          <!-- ფლაკონის თავსახური -->
+          <rect x="148" y="85" width="64" height="42" rx="4" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+          <rect x="162" y="127" width="36" height="22" stroke="#d4af37" stroke-width="1.8"/>
+
+          <!-- ბროლის კორპუსი -->
+          <rect x="92" y="149" width="176" height="196" rx="14" stroke="#d4af37" stroke-width="2.2"/>
+          <rect x="102" y="159" width="156" height="176" rx="8" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+          <!-- სუნამოს სითხე -->
+          <rect x="106" y="185" width="148" height="146" rx="6" fill="url(#amberLiquid)"/>
+
+          <!-- ეტიკეტი -->
+          <rect x="122" y="205" width="116" height="92" fill="#0a0908" stroke="#d4af37" stroke-width="1.4"/>
+          <text x="180" y="238" text-anchor="middle" font-family="Cinzel, serif" font-size="13" fill="#d4af37" letter-spacing="2">L'ESSENCE</text>
+          <text x="180" y="258" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#ede6d6">No. 01 Mayfair</text>
+          <text x="180" y="280" text-anchor="middle" font-family="Cinzel, serif" font-size="9" fill="#b8ad96" letter-spacing="2">EXTRAIT • 100ML</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- სურნელის ალქიმიკოსი -->
+    <section id="alchemist">
+      <div class="section-header">
+        <div class="section-sub" id="alc-sub">Bespoke Consultation</div>
+        <h2 class="section-title" id="alc-title">The Scent Alchemist</h2>
+      </div>
+      <div class="alchemist-box">
+        <p id="alc-prompt" style="font-size:19px; color:#ede6d6;">Select your preferred olfactory accord to discover your signature London extrait:</p>
+        <div class="accord-tabs">
+          <button class="accord-btn" onclick="matchScent('oud', this)" id="a-oud">🌲 Smoky Oud &amp; Cedar</button>
+          <button class="accord-btn" onclick="matchScent('citrus', this)" id="a-cit">🍋 Bergamot &amp; Neroli</button>
+          <button class="accord-btn" onclick="matchScent('floral', this)" id="a-flo">🌹 Velvet Rose &amp; Saffron</button>
+        </div>
+        <div class="alchemist-result" id="alchemistResult"></div>
+      </div>
+    </section>
+
+    <!-- კოლექცია -->
+    <section id="collection">
+      <div class="section-header">
+        <div class="section-sub" id="col-sub">Private Reserve</div>
+        <h2 class="section-title" id="col-title">Signature Extraits</h2>
+      </div>
+
+      <div class="filter-row">
+        <button class="flt-btn active" onclick="filterPerfumes('all', this)" id="f-all">All</button>
+        <button class="flt-btn" onclick="filterPerfumes('woody', this)" id="f-woo">Woody &amp; Oud</button>
+        <button class="flt-btn" onclick="filterPerfumes('floral', this)" id="f-flo">Floral</button>
+        <button class="flt-btn" onclick="filterPerfumes('fresh', this)" id="f-fre">Citrus &amp; Fresh</button>
+      </div>
+
+      <div class="perfume-grid" id="perfumeGrid"></div>
+    </section>
+
+    <!-- ფლაკონზე გრავირების სიმულატორი -->
+    <section id="engraving">
+      <div class="section-header">
+        <div class="section-sub" id="eng-sub">Atelier Personalisation</div>
+        <h2 class="section-title" id="eng-title">Bespoke Bottle Engraving</h2>
+      </div>
+
+      <div class="engraving-grid">
+        <div class="engraving-controls">
+          <label id="lbl-sel-scent">Select Fragrance (100ml)</label>
+          <select id="engScentSelect"></select>
+
+          <label id="lbl-initials">Gold-Leaf Monogram (Max 12 characters)</label>
+          <input type="text" id="engInput" maxlength="12" placeholder="e.g. T.M. or LONDON" oninput="updateEngraving()">
+
+          <button class="btn-gold" style="width:100%;" onclick="addEngravedToCart()" id="addEngBtn">+ Add Engraved Flacon to Bag</button>
+        </div>
+
+        <div class="bottle-preview">
+          <svg viewBox="0 0 260 280" width="220" fill="none">
+            <rect x="104" y="25" width="52" height="32" rx="3" stroke="#d4af37" stroke-width="1.8" fill="rgba(212,175,55,0.15)"/>
+            <rect x="115" y="57" width="30" height="16" stroke="#d4af37" stroke-width="1.5"/>
+            <rect x="65" y="73" width="130" height="165" rx="10" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.08)"/>
+            <rect x="85" y="110" width="90" height="86" fill="#0a0908" stroke="#d4af37" stroke-width="1.2"/>
+            <text x="130" y="138" text-anchor="middle" font-family="Cinzel, serif" font-size="10" fill="#d4af37" letter-spacing="2">L'ESSENCE</text>
+            <text id="bottleEngText" x="130" y="168" text-anchor="middle" font-family="Cinzel, serif" font-size="14" font-weight="700" fill="#f3e5ab" letter-spacing="2">YOUR MONOGRAM</text>
+          </svg>
+          <p id="engPriceNote" style="font-size:15px; color:#b8ad96; margin-top:8px;">Complimentary hand-engraving included</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- კალათა -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div>
+      <div class="cart-header">
+        <h3 id="cart-head-title" style="font-family:'Cinzel',serif; font-size:20px; color:#d4af37;">Shopping Bag</h3>
+        <button onclick="toggleCart(false)" style="background:none; border:none; color:#ede6d6; font-size:26px; cursor:pointer;">×</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+    </div>
+    <div class="cart-footer">
+      <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-size:20px; margin-bottom:14px;">
+        <span id="tot-lbl">Total:</span>
+        <span id="cartTotalVal" style="color:#d4af37;">£0.00</span>
+      </div>
+      <input type="text" id="custName" placeholder="Full Name...">
+      <input type="text" id="custAddr" placeholder="London / UK Delivery Address...">
+      <button class="btn-gold" style="width:100%;" onclick="submitOrder()" id="confirmBtn">Complete Order</button>
+      <div id="orderMsg" style="margin-top:10px; font-size:14px; color:#d4af37; text-align:center;"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p id="foot-txt">📍 24 Mount Street, Mayfair, London W1K 2TH &nbsp;•&nbsp; 📞 +44 20 7946 0821 &nbsp;•&nbsp; 🕒 10:00 – 20:00</p>
+    <p style="margin-top:8px; font-size:13px;">© 2026 <span>L'ESSENCE MAYFAIR</span> — London Haute Parfumerie</p>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    let currentCat = 'all';
+    let activeAccord = null;
+    let cart = JSON.parse(localStorage.getItem('lessence_cart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('lessence_cart', JSON.stringify(cart));
+    }
+
+    const perfumes = [
+      { id: 1, cat: 'woody', tag: 'Oud & Leather', enT: 'Mayfair Nocturne', kaT: 'მეიფერის ნოქტიურნი', enD: 'Aged Cambodian oud, smoked Atlas cedarwood, black leather, and warm amber resin.', kaD: 'დაძველებული კამბოჯური უდი, შებოლილი ატლასის კედარი, შავი ტყავი და თბილი ქარვა.', gbp: 185, gel: 620 },
+      { id: 2, cat: 'floral', tag: 'Velvet Floral', enT: 'Kensington Rose', kaT: 'კენსინგტონის ვარდი', enD: 'Damask rose absolute, Persian saffron threads, pink peppercorn, and white suede.', kaD: 'დამასკური ვარდის აბსოლუტი, სპარსული ზაფრანა, ვარდისფერი წიწაკა და თეთრი ზამში.', gbp: 165, gel: 550 },
+      { id: 3, cat: 'fresh', tag: 'Citrus & Neroli', enT: 'Thames Morning Mist', kaT: 'ტემზის დილის ნისლი', enD: 'Calabrian bergamot, Tunisian neroli blossom, crushed fig leaf, and crisp vetiver.', kaD: 'კალაბრიული ბერგამოტი, ტუნისური ნეროლი, ლეღვის ფოთოლი და გრილი ვეტივერი.', gbp: 145, gel: 485 },
+      { id: 4, cat: 'woody', tag: 'Spiced Amber', enT: 'Sovereign Gold', kaT: 'სუვერენული ოქრო', enD: 'Madagascar vanilla bean, roasted tonka, benzoin tears, and sandalwood.', kaD: 'მადაგასკარის ვანილი, მოხალული ტონკა, ბენზოინის ფისი და სანდალოზის ხე.', gbp: 195, gel: 650 }
+    ];
+
+    function renderPerfumes() {
+      const grid = document.getElementById('perfumeGrid');
+      const list = currentCat === 'all' ? perfumes : perfumes.filter(p => p.cat === currentCat);
+      grid.innerHTML = list.map(p => {
+        const title = lang === 'en' ? p.enT : p.kaT;
+        const desc = lang === 'en' ? p.enD : p.kaD;
+        const price = lang === 'en' ? `£${p.gbp.toFixed(2)}` : `${p.gel.toFixed(2)} ₾`;
+        const btn = lang === 'en' ? '+ Add to Bag' : '+ კალათაში';
+        return `
+          <div class="perfume-card">
+            <div>
+              <div class="notes-tag">${p.tag}</div>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">${price}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">${btn}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateEngravingSelect() {
+      const sel = document.getElementById('engScentSelect');
+      const idx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+      sel.innerHTML = perfumes.map((p, i) => `<option value="${i}">${lang === 'en' ? `${p.enT} (£${p.gbp})` : `${p.kaT} (${p.gel} ₾)`}</option>`).join('');
+      sel.selectedIndex = idx;
+    }
+
+    function updateEngraving() {
+      const val = document.getElementById('engInput').value.trim().toUpperCase();
+      const defaultTxt = lang === 'en' ? 'YOUR MONOGRAM' : 'თქვენი ინიციალები';
+      document.getElementById('bottleEngText').textContent = val || defaultTxt;
+    }
+
+    function addEngravedToCart() {
+      const idx = document.getElementById('engScentSelect').selectedIndex || 0;
+      const p = perfumes[idx];
+      const mono = document.getElementById('engInput').value.trim().toUpperCase() || 'BESPOKE';
+      cart.push({
+        id: Date.now(),
+        enT: `${p.enT} [Engraved: ${mono}]`,
+        kaT: `${p.kaT} [გრავირება: ${mono}]`,
+        gbp: p.gbp,
+        gel: p.gel,
+        qty: 1
+      });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function filterPerfumes(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPerfumes();
+    }
+
+    function matchScent(accord, btn) {
+      activeAccord = accord;
+      document.querySelectorAll('.accord-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const res = document.getElementById('alchemistResult');
+      res.classList.add('visible');
+      const map = { oud: 1, citrus: 3, floral: 2 };
+      const p = perfumes.find(x => x.id === map[accord]);
+      const title = lang === 'en' ? p.enT : p.kaT;
+      const desc = lang === 'en' ? p.enD : p.kaD;
+      const price = lang === 'en' ? `£${p.gbp.toFixed(2)}` : `${p.gel.toFixed(2)} ₾`;
+      res.innerHTML = `
+        <div style="color:#d4af37; font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px; margin-bottom:6px;">${lang === 'en' ? 'ALCHEMIST RECOMMENDATION' : 'ალქიმიკოსის რეკომენდაცია'}</div>
+        <h3 style="font-family:'Cinzel',serif; font-size:24px; color:#fff;">${title} — ${price}</h3>
+        <p style="font-size:16px; color:#b8ad96; margin:10px 0 16px;">${desc}</p>
+        <button class="add-btn" onclick="addToCart(${p.id})">+ ${lang === 'en' ? 'Add to Bag' : 'კალათაში დამატება'}</button>
+      `;
+    }
+
+    function addToCart(id) {
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else {
+        const p = perfumes.find(x => x.id === id);
+        cart.push({ ...p, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      saveCart();
+      document.getElementById('cartCount').innerText = cart.reduce((s, c) => s + c.qty, 0);
+      const list = document.getElementById('cartItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:#b8ad96; margin-top:40px;">${lang === 'en' ? 'Your shopping bag is empty.' : 'თქვენი კალათა ცარიელია.'}</p>`;
+        document.getElementById('cartTotalVal').innerText = lang === 'en' ? '£0.00' : '0.00 ₾';
+        return;
+      }
+      let total = 0;
+      list.innerHTML = cart.map((c, idx) => {
+        const unit = lang === 'en' ? c.gbp : c.gel;
+        total += unit * c.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:600; color:#fff;">${lang === 'en' ? c.enT : c.kaT}</div>
+              <div style="font-size:14px; color:#d4af37;">${lang === 'en' ? `£${(unit * c.qty).toFixed(2)}` : `${(unit * c.qty).toFixed(2)} ₾`}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotalVal').innerText = lang === 'en' ? `£${total.toFixed(2)}` : `${total.toFixed(2)} ₾`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartOverlay').classList.toggle('open', open);
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+      document.getElementById('orderMsg').innerText = '';
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('custName').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      const msg = document.getElementById('orderMsg');
+      if (cart.length === 0) {
+        msg.innerText = lang === 'en' ? 'Please select a fragrance first.' : 'ჯერ აირჩიეთ სუნამო.';
+        return;
+      }
+      if (!name || !addr) {
+        msg.innerText = lang === 'en' ? 'Please enter your name and delivery address.' : 'მიუთითეთ სახელი და მისამართი.';
+        return;
+      }
+      msg.innerText = lang === 'en'
+        ? `✔ Thank you, ${name}. Your Mayfair parcel is being prepared for ${addr}.`
+        : `✔ გმადლობთ, ${name}. თქვენი შეკვეთა მზადდება მისამართზე: ${addr}.`;
+      cart = [];
+      updateCartUI();
+    }
+
+    function setPerfumeLang(l) {
+      lang = l;
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-ka').classList.toggle('active', l === 'ka');
+      document.getElementById('orderMsg').innerText = '';
+
+      if (l === 'en') {
+        document.getElementById('nav-alc').innerText = 'Scent Alchemist';
+        document.getElementById('nav-col').innerText = 'Fragrances';
+        document.getElementById('nav-eng').innerText = 'Bespoke Engraving';
+        document.getElementById('cartLbl').innerText = 'Bag';
+        document.getElementById('hero-title').innerHTML = 'Haute Parfumerie <span>Crafted in London</span>';
+        document.getElementById('hero-desc').innerText = 'Rare botanical extracts, aged oud, and hand-poured crystal flacons. Discover signature fragrances composed for enduring elegance.';
+        document.getElementById('hero-btn1').innerText = 'Explore Collection';
+        document.getElementById('hero-btn2').innerText = 'Personalise Flacon';
+        document.getElementById('alc-title').innerText = 'The Scent Alchemist';
+        document.getElementById('alc-prompt').innerText = 'Select your preferred olfactory accord to discover your signature London extrait:';
+        document.getElementById('a-oud').innerText = '🌲 Smoky Oud & Cedar';
+        document.getElementById('a-cit').innerText = '🍋 Bergamot & Neroli';
+        document.getElementById('a-flo').innerText = '🌹 Velvet Rose & Saffron';
+        document.getElementById('col-title').innerText = 'Signature Extraits';
+        document.getElementById('f-all').innerText = 'All';
+        document.getElementById('f-woo').innerText = 'Woody & Oud';
+        document.getElementById('f-flo').innerText = 'Floral';
+        document.getElementById('f-fre').innerText = 'Citrus & Fresh';
+        document.getElementById('eng-title').innerText = 'Bespoke Bottle Engraving';
+        document.getElementById('lbl-sel-scent').innerText = 'Select Fragrance (100ml)';
+        document.getElementById('lbl-initials').innerText = 'Gold-Leaf Monogram (Max 12 characters)';
+        document.getElementById('engInput').placeholder = 'e.g. T.M. or LONDON';
+        document.getElementById('addEngBtn').innerText = '+ Add Engraved Flacon to Bag';
+        document.getElementById('engPriceNote').innerText = 'Complimentary hand-engraving included';
+        document.getElementById('cart-head-title').innerText = 'Shopping Bag';
+        document.getElementById('tot-lbl').innerText = 'Total:';
+        document.getElementById('custName').placeholder = 'Full Name...';
+        document.getElementById('custAddr').placeholder = 'London / UK Delivery Address...';
+        document.getElementById('confirmBtn').innerText = 'Complete Order';
+      } else {
+        document.getElementById('nav-alc').innerText = 'სურნელის ალქიმიკოსი';
+        document.getElementById('nav-col').innerText = 'კოლექცია';
+        document.getElementById('nav-eng').innerText = 'გრავირება';
+        document.getElementById('cartLbl').innerText = 'კალათა';
+        document.getElementById('hero-title').innerHTML = 'მაღალი პარფიუმერია <span>შექმნილი ლონდონში</span>';
+        document.getElementById('hero-desc').innerText = 'იშვიათი ბოტანიკური ექსტრაქტები, დაძველებული უდი და ხელნაკეთი ბროლის ფლაკონები გამორჩეული ელეგანტურობისთვის.';
+        document.getElementById('hero-btn1').innerText = 'კოლექციის ნახვა';
+        document.getElementById('hero-btn2').innerText = 'ფლაკონის გრავირება';
+        document.getElementById('alc-title').innerText = 'სურნელის ალქიმიკოსი';
+        document.getElementById('alc-prompt').innerText = 'აირჩიეთ სასურველი აკორდი თქვენი იდეალური არომატის აღმოსაჩენად:';
+        document.getElementById('a-oud').innerText = '🌲 შებოლილი უდი და კედარი';
+        document.getElementById('a-cit').innerText = '🍋 ბერგამოტი და ნეროლი';
+        document.getElementById('a-flo').innerText = '🌹 ხავერდის ვარდი და ზაფრანა';
+        document.getElementById('col-title').innerText = 'საავტორო ექსტრაქტები';
+        document.getElementById('f-all').innerText = 'ყველა';
+        document.getElementById('f-woo').innerText = 'ხის და უდის';
+        document.getElementById('f-flo').innerText = 'ყვავილოვანი';
+        document.getElementById('f-fre').innerText = 'ციტრუსოვანი';
+        document.getElementById('eng-title').innerText = 'ფლაკონზე ოქროსფერი გრავირება';
+        document.getElementById('lbl-sel-scent').innerText = 'აირჩიეთ არომატი (100მლ)';
+        document.getElementById('lbl-initials').innerText = 'ინიციალები (მაქს. 12 სიმბოლო)';
+        document.getElementById('engInput').placeholder = 'მაგ. T.M. ან LONDON';
+        document.getElementById('addEngBtn').innerText = '+ გრავირებული ფლაკონის დამატება';
+        document.getElementById('engPriceNote').innerText = 'ხელნაკეთი გრავირება შედის ფასში';
+        document.getElementById('cart-head-title').innerText = 'თქვენი კალათა';
+        document.getElementById('tot-lbl').innerText = 'ჯამი:';
+        document.getElementById('custName').placeholder = 'სახელი და გვარი...';
+        document.getElementById('custAddr').placeholder = 'მიტანის მისამართი...';
+        document.getElementById('confirmBtn').innerText = 'შეკვეთის გაფორმება';
+      }
+
+      populateEngravingSelect();
+      updateEngraving();
+      renderPerfumes();
+      updateCartUI();
+      if (activeAccord) {
+        const activeBtn = document.querySelector('.accord-btn.active');
+        if (activeBtn) matchScent(activeAccord, activeBtn);
+      }
+    }
+
+    populateEngravingSelect();
+    updateEngraving();
+    renderPerfumes();
+    updateCartUI();
+  </script>
+
+</body>
+</html>
