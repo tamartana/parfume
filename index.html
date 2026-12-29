@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>L'Essence Mayfair | London Niche Perfumery</title>
   <link rel="stylesheet" href="https://cdn.web-fonts.ge/fonts/bpg-nino-elite-cond/css/bpg-nino-elite-cond.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -18,12 +18,39 @@
     body {
       background-color: #0a0908;
       background-image: 
-        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(163, 126, 44, 0.07) 0%, transparent 50%);
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(163, 126, 44, 0.09) 0%, transparent 50%),
+        radial-gradient(rgba(212, 175, 55, 0.25) 1px, transparent 1px),
+        radial-gradient(rgba(243, 229, 171, 0.18) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 60px 60px, 42px 42px;
+      background-position: 0 0, 0 0, 0 0, 21px 21px;
       color: #ede6d6;
       font-family: 'Cormorant Garamond', 'Noto Serif Georgian', serif;
       line-height: 1.75;
       overflow-x: hidden;
+    }
+
+    /* მთელ გვერდზე მოციმციმე ოქროსფერი მტვრის ფენა */
+    .gold-dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .gold-speck {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8dc 10%, #d4af37 65%, transparent 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.9), 0 0 18px rgba(243, 229, 171, 0.6);
+      animation: shimmerDrift 14s infinite ease-in-out;
+    }
+    @keyframes shimmerDrift {
+      0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.95; }
+      50% { transform: translateY(-45vh) translateX(22px) scale(1.2); opacity: 0.4; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(-95vh) translateX(-18px) scale(0.5); opacity: 0; }
     }
 
     /* ნავიგაცია */
@@ -50,6 +77,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
     }
     .logo span {
       font-family: 'Cormorant Garamond', serif;
@@ -62,13 +90,13 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     nav a {
       color: #ede6d6;
       text-decoration: none;
-      margin-left: 18px;
+      margin-left: 16px;
       font-size: 17px;
       letter-spacing: 0.8px;
       transition: color 0.3s ease;
@@ -130,6 +158,8 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 6%;
+      position: relative;
+      z-index: 10;
     }
 
     /* მთავარი სექცია */
@@ -177,7 +207,7 @@
       flex-wrap: wrap;
     }
     .btn-gold {
-      background: #d4af37;
+      background: linear-gradient(135deg, #e5c158, #c59b27);
       color: #0a0908;
       border: 1.5px solid #d4af37;
       padding: 12px 30px;
@@ -187,11 +217,13 @@
       letter-spacing: 1.5px;
       text-decoration: none;
       cursor: pointer;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.3);
       transition: all 0.3s ease;
     }
     .btn-gold:hover {
       background: transparent;
       color: #d4af37;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
     }
     .btn-outline {
       background: transparent;
@@ -226,7 +258,7 @@
     .m3 { animation-delay: 2.4s; }
     @keyframes floatMist {
       0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-      50% { transform: translateY(-18px) scale(1.3); opacity: 0.9; }
+      50% { transform: translateY(-18px) scale(1.3); opacity: 0.95; }
     }
 
     section {
@@ -254,8 +286,9 @@
 
     /* სურნელის ალქიმიკოსი */
     .alchemist-box {
-      background: #12100e;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(18, 16, 14, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
       padding: 40px 32px;
       max-width: 860px;
       margin: 0 auto;
@@ -321,18 +354,18 @@
       gap: 28px;
     }
     .perfume-card {
-      background: #12100e;
+      background: rgba(18, 16, 14, 0.92);
       border: 1px solid rgba(212, 175, 55, 0.24);
       padding: 30px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .perfume-card:hover {
       transform: translateY(-6px);
       border-color: #d4af37;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 16px 36px rgba(212, 175, 55, 0.15);
     }
     .notes-tag {
       font-family: 'Cinzel', serif;
@@ -388,7 +421,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 36px;
-      background: #12100e;
+      background: rgba(18, 16, 14, 0.92);
       border: 1px solid rgba(212, 175, 55, 0.3);
       padding: 40px;
       align-items: center;
@@ -413,17 +446,17 @@
       outline: none;
     }
     .bottle-preview {
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, #0a0908 75%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, #0a0908 75%);
       border: 1px dashed rgba(212, 175, 55, 0.45);
       padding: 24px;
       text-align: center;
     }
 
-    /* მცურავი კალათა */
+    /* მცურავი კალათა + ხელნაწერი სასაჩუქრე ბარათი */
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 200;
       display: none;
     }
@@ -431,17 +464,18 @@
     .cart-drawer {
       position: fixed;
       top: 0;
-      right: -420px;
-      width: 400px;
-      max-width: 92vw;
+      right: -440px;
+      width: 420px;
+      max-width: 94vw;
       height: 100vh;
       background: #12100e;
       border-left: 1px solid #d4af37;
       z-index: 210;
-      padding: 28px 24px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow-y: auto;
       transition: right 0.35s ease;
     }
     .cart-drawer.open { right: 0; }
@@ -455,13 +489,14 @@
     .cart-items {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 0;
+      padding: 12px 0;
+      min-height: 110px;
     }
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(212, 175, 55, 0.14);
     }
     .qty-btn {
@@ -472,15 +507,55 @@
       height: 26px;
       cursor: pointer;
     }
-    .cart-footer input {
+    .cart-footer input, .cart-footer textarea {
       width: 100%;
       padding: 10px 12px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       background: #0a0908;
       border: 1px solid rgba(212, 175, 55, 0.4);
       color: #fff;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', 'Noto Serif Georgian', serif;
       font-size: 16px;
+      outline: none;
+    }
+    .cart-footer textarea {
+      border-style: dashed;
+      background: rgba(212, 175, 55, 0.05);
+    }
+    .cart-footer input:focus, .cart-footer textarea:focus {
+      border-color: #d4af37;
+    }
+
+    /* ხელნაწერი კალიგრაფიული სასაჩუქრე ბარათის სტილი */
+    .handwritten-input {
+      font-family: 'Great Vibes', 'Noto Serif Georgian', cursive !important;
+      font-size: 23px !important;
+      letter-spacing: 0.6px;
+      color: #f3e5ab !important;
+    }
+    .handwritten-input::placeholder {
+      font-family: 'Cormorant Garamond', 'Noto Serif Georgian', serif;
+      font-size: 15px;
+      font-style: italic;
+    }
+    .calligraphy-card-preview {
+      background: linear-gradient(135deg, #1a1612 0%, #0d0b09 100%);
+      border: 1px solid #d4af37;
+      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.22);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-align: center;
+      display: none;
+    }
+    .calligraphy-card-preview.visible {
+      display: block;
+    }
+    .calligraphy-script {
+      font-family: 'Great Vibes', 'Noto Serif Georgian', cursive;
+      font-size: 25px;
+      line-height: 1.35;
+      color: #f3e5ab;
+      word-break: break-word;
     }
 
     footer {
@@ -489,6 +564,8 @@
       border-top: 1px solid rgba(212, 175, 55, 0.2);
       color: #b8ad96;
       font-size: 15px;
+      position: relative;
+      z-index: 10;
     }
     footer span { color: #d4af37; }
 
@@ -502,6 +579,9 @@
 </head>
 <body>
 
+  <!-- ოქროსფერი მტვრის მოციმციმე ნაწილაკები მთელ გვერდზე -->
+  <div class="gold-dust-layer" id="goldDustLayer"></div>
+
   <header>
     <div class="logo">L'ESSENCE <span>Mayfair</span></div>
     <div class="nav-right">
@@ -510,6 +590,9 @@
         <a href="#collection" id="nav-col">Fragrances</a>
         <a href="#engraving" id="nav-eng">Bespoke Engraving</a>
       </nav>
+      <button class="cart-btn" id="musicBtn" onclick="toggleFrenchMusic()">
+        <span>♪</span> <span id="musicLbl">Chanson</span>
+      </button>
       <button class="cart-btn" onclick="toggleCart(true)">
         <span>✨</span> <span id="cartLbl">Bag</span> <span class="cart-badge" id="cartCount">0</span>
       </button>
@@ -533,7 +616,7 @@
         </div>
       </div>
 
-      <!-- ბროლის სუნამოს ფლაკონის ანიმირებული ილუსტრაცია -->
+      <!-- ბროლის სუნამოს ფლაკონი -->
       <div class="flacon-visual">
         <svg viewBox="0 0 360 400" width="100%" fill="none">
           <defs>
@@ -542,22 +625,16 @@
               <stop offset="100%" stop-color="#7c5816" stop-opacity="0.75"/>
             </linearGradient>
           </defs>
-          <!-- ოქროსფერი არომატის ნაწილაკები -->
-          <circle class="mist-dot m1" cx="130" cy="95" r="3" fill="#d4af37"/>
-          <circle class="mist-dot m2" cx="230" cy="80" r="4" fill="#f3e5ab"/>
-          <circle class="mist-dot m3" cx="180" cy="60" r="2.5" fill="#d4af37"/>
+          <circle class="mist-dot m1" cx="130" cy="95" r="3.5" fill="#d4af37"/>
+          <circle class="mist-dot m2" cx="230" cy="80" r="4.5" fill="#f3e5ab"/>
+          <circle class="mist-dot m3" cx="180" cy="60" r="3" fill="#d4af37"/>
 
-          <!-- ფლაკონის თავსახური -->
           <rect x="148" y="85" width="64" height="42" rx="4" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
           <rect x="162" y="127" width="36" height="22" stroke="#d4af37" stroke-width="1.8"/>
-
-          <!-- ბროლის კორპუსი -->
           <rect x="92" y="149" width="176" height="196" rx="14" stroke="#d4af37" stroke-width="2.2"/>
           <rect x="102" y="159" width="156" height="176" rx="8" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
-          <!-- სუნამოს სითხე -->
           <rect x="106" y="185" width="148" height="146" rx="6" fill="url(#amberLiquid)"/>
 
-          <!-- ეტიკეტი -->
           <rect x="122" y="205" width="116" height="92" fill="#0a0908" stroke="#d4af37" stroke-width="1.4"/>
           <text x="180" y="238" text-anchor="middle" font-family="Cinzel, serif" font-size="13" fill="#d4af37" letter-spacing="2">L'ESSENCE</text>
           <text x="180" y="258" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#ede6d6">No. 01 Mayfair</text>
@@ -633,7 +710,7 @@
     </section>
   </div>
 
-  <!-- კალათა -->
+  <!-- კალათა + მისამართზე გაგზავნა ხელნაწერი სასაჩუქრე ბარათით -->
   <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
   <div class="cart-drawer" id="cartDrawer">
     <div>
@@ -644,14 +721,19 @@
       <div class="cart-items" id="cartItemsList"></div>
     </div>
     <div class="cart-footer">
-      <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-size:20px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-size:20px; margin-bottom:12px;">
         <span id="tot-lbl">Total:</span>
         <span id="cartTotalVal" style="color:#d4af37;">£0.00</span>
       </div>
-      <input type="text" id="custName" placeholder="Full Name...">
+      <input type="text" id="custName" placeholder="Recipient / Full Name...">
       <input type="text" id="custAddr" placeholder="London / UK Delivery Address...">
-      <button class="btn-gold" style="width:100%;" onclick="submitOrder()" id="confirmBtn">Complete Order</button>
-      <div id="orderMsg" style="margin-top:10px; font-size:14px; color:#d4af37; text-align:center;"></div>
+      <textarea id="giftCardText" class="handwritten-input" rows="2" oninput="updateCardPreview()" placeholder="✉️ Handwritten Gift Card Note (Optional)..."></textarea>
+      <div class="calligraphy-card-preview" id="cardPreviewBox">
+        <div style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:#d4af37; margin-bottom:4px;">L'ESSENCE MAYFAIR • BESPOKE CARD</div>
+        <div class="calligraphy-script" id="cardPreviewText"></div>
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="submitOrder()" id="confirmBtn">Dispatch with Gift Card ✨</button>
+      <div id="orderMsg" style="margin-top:10px; font-size:14px; color:#f3e5ab; text-align:center; line-height:1.5;"></div>
     </div>
   </div>
 
@@ -661,6 +743,23 @@
   </footer>
 
   <script>
+    // ოქროსფერი მტვრის ნაწილაკების გენერირება მთელ გვერდზე
+    (function createGoldDust() {
+      const layer = document.getElementById('goldDustLayer');
+      for (let i = 0; i < 38; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'gold-speck';
+        const size = (Math.random() * 4.5 + 2).toFixed(1) + 'px';
+        dot.style.width = size;
+        dot.style.height = size;
+        dot.style.left = (Math.random() * 100).toFixed(1) + '%';
+        dot.style.top = (Math.random() * 100).toFixed(1) + '%';
+        dot.style.animationDuration = (Math.random() * 10 + 10).toFixed(1) + 's';
+        dot.style.animationDelay = (Math.random() * 10).toFixed(1) + 's';
+        layer.appendChild(dot);
+      }
+    })();
+
     let lang = 'en';
     let currentCat = 'all';
     let activeAccord = null;
@@ -778,7 +877,7 @@
       document.getElementById('cartCount').innerText = cart.reduce((s, c) => s + c.qty, 0);
       const list = document.getElementById('cartItemsList');
       if (cart.length === 0) {
-        list.innerHTML = `<p style="text-align:center; color:#b8ad96; margin-top:40px;">${lang === 'en' ? 'Your shopping bag is empty.' : 'თქვენი კალათა ცარიელია.'}</p>`;
+        list.innerHTML = `<p style="text-align:center; color:#b8ad96; margin-top:32px;">${lang === 'en' ? 'Your shopping bag is empty.' : 'თქვენი კალათა ცარიელია.'}</p>`;
         document.getElementById('cartTotalVal').innerText = lang === 'en' ? '£0.00' : '0.00 ₾';
         return;
       }
@@ -809,22 +908,44 @@
       document.getElementById('orderMsg').innerText = '';
     }
 
+    function updateCardPreview() {
+      const txt = document.getElementById('giftCardText').value.trim();
+      const box = document.getElementById('cardPreviewBox');
+      const out = document.getElementById('cardPreviewText');
+      if (txt) {
+        box.classList.add('visible');
+        out.innerText = txt;
+      } else {
+        box.classList.remove('visible');
+        out.innerText = '';
+      }
+    }
+
     function submitOrder() {
       const name = document.getElementById('custName').value.trim();
       const addr = document.getElementById('custAddr').value.trim();
+      const cardMsg = document.getElementById('giftCardText').value.trim();
       const msg = document.getElementById('orderMsg');
       if (cart.length === 0) {
         msg.innerText = lang === 'en' ? 'Please select a fragrance first.' : 'ჯერ აირჩიეთ სუნამო.';
         return;
       }
       if (!name || !addr) {
-        msg.innerText = lang === 'en' ? 'Please enter your name and delivery address.' : 'მიუთითეთ სახელი და მისამართი.';
+        msg.innerText = lang === 'en' ? 'Please enter recipient name and delivery address.' : 'მიუთითეთ მიმღების სახელი და მისამართი.';
         return;
       }
-      msg.innerText = lang === 'en'
-        ? `✔ Thank you, ${name}. Your Mayfair parcel is being prepared for ${addr}.`
-        : `✔ გმადლობთ, ${name}. თქვენი შეკვეთა მზადდება მისამართზე: ${addr}.`;
+
+      if (lang === 'en') {
+        msg.innerHTML = `✔ Thank you, ${name}. Your Mayfair parcel is scheduled for delivery to ${addr}.` +
+          (cardMsg ? `<br><span class="calligraphy-script" style="font-size:24px;">“${cardMsg}”</span>` : '');
+      } else {
+        msg.innerHTML = `✔ გმადლობთ, ${name}. თქვენი შეკვეთა გაიგზავნება მისამართზე: ${addr}.` +
+          (cardMsg ? `<br><span class="calligraphy-script" style="font-size:22px;">„${cardMsg}“</span>` : '');
+      }
+
       cart = [];
+      document.getElementById('giftCardText').value = '';
+      updateCardPreview();
       updateCartUI();
     }
 
@@ -839,6 +960,7 @@
         document.getElementById('nav-col').innerText = 'Fragrances';
         document.getElementById('nav-eng').innerText = 'Bespoke Engraving';
         document.getElementById('cartLbl').innerText = 'Bag';
+        if (musicPlaying) document.getElementById('musicLbl').innerText = 'Playing ♪';
         document.getElementById('hero-title').innerHTML = 'Haute Parfumerie <span>Crafted in London</span>';
         document.getElementById('hero-desc').innerText = 'Rare botanical extracts, aged oud, and hand-poured crystal flacons. Discover signature fragrances composed for enduring elegance.';
         document.getElementById('hero-btn1').innerText = 'Explore Collection';
@@ -861,14 +983,16 @@
         document.getElementById('engPriceNote').innerText = 'Complimentary hand-engraving included';
         document.getElementById('cart-head-title').innerText = 'Shopping Bag';
         document.getElementById('tot-lbl').innerText = 'Total:';
-        document.getElementById('custName').placeholder = 'Full Name...';
+        document.getElementById('custName').placeholder = 'Recipient / Full Name...';
         document.getElementById('custAddr').placeholder = 'London / UK Delivery Address...';
-        document.getElementById('confirmBtn').innerText = 'Complete Order';
+        document.getElementById('giftCardText').placeholder = '✉️ Handwritten Gift Card Note (Optional)...';
+        document.getElementById('confirmBtn').innerText = 'Dispatch with Gift Card ✨';
       } else {
         document.getElementById('nav-alc').innerText = 'სურნელის ალქიმიკოსი';
         document.getElementById('nav-col').innerText = 'კოლექცია';
         document.getElementById('nav-eng').innerText = 'გრავირება';
         document.getElementById('cartLbl').innerText = 'კალათა';
+        if (musicPlaying) document.getElementById('musicLbl').innerText = 'უკრავს ♪';
         document.getElementById('hero-title').innerHTML = 'მაღალი პარფიუმერია <span>შექმნილი ლონდონში</span>';
         document.getElementById('hero-desc').innerText = 'იშვიათი ბოტანიკური ექსტრაქტები, დაძველებული უდი და ხელნაკეთი ბროლის ფლაკონები გამორჩეული ელეგანტურობისთვის.';
         document.getElementById('hero-btn1').innerText = 'კოლექციის ნახვა';
@@ -891,9 +1015,10 @@
         document.getElementById('engPriceNote').innerText = 'ხელნაკეთი გრავირება შედის ფასში';
         document.getElementById('cart-head-title').innerText = 'თქვენი კალათა';
         document.getElementById('tot-lbl').innerText = 'ჯამი:';
-        document.getElementById('custName').placeholder = 'სახელი და გვარი...';
+        document.getElementById('custName').placeholder = 'მიმღების სახელი და გვარი...';
         document.getElementById('custAddr').placeholder = 'მიტანის მისამართი...';
-        document.getElementById('confirmBtn').innerText = 'შეკვეთის გაფორმება';
+        document.getElementById('giftCardText').placeholder = '✉️ ხელნაწერი სასაჩუქრე ბარათის ტექსტი...';
+        document.getElementById('confirmBtn').innerText = 'გაგზავნა ბარათთან ერთად ✨';
       }
 
       populateEngravingSelect();
@@ -903,6 +1028,70 @@
       if (activeAccord) {
         const activeBtn = document.querySelector('.accord-btn.active');
         if (activeBtn) matchScent(activeAccord, activeBtn);
+      }
+    }
+
+    // ფრანგული შანსონის ვალსი (Charles Aznavour-ის სტილის ნაზი ფორტეპიანო)
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+
+    const chansonNotes = [
+      [220.00, 329.63, 440.00], [261.63, 329.63, 523.25], [246.94, 329.63, 493.88],
+      [196.00, 293.66, 392.00], [246.94, 293.66, 493.88], [220.00, 293.66, 440.00],
+      [174.61, 261.63, 349.23], [220.00, 261.63, 440.00], [196.00, 261.63, 392.00],
+      [164.81, 246.94, 329.63], [207.65, 246.94, 415.30], [220.00, 329.63, 440.00]
+    ];
+    let noteStep = 0;
+
+    function playWaltzChord() {
+      if (!musicPlaying || !audioCtx) return;
+      const chord = chansonNotes[noteStep % chansonNotes.length];
+      const now = audioCtx.currentTime;
+
+      chord.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 2 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peak = idx === 2 ? 0.045 : 0.025;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.4);
+      });
+
+      noteStep++;
+    }
+
+    function toggleFrenchMusic() {
+      const btn = document.getElementById('musicBtn');
+      const lbl = document.getElementById('musicLbl');
+
+      if (!musicPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        musicPlaying = true;
+        btn.style.background = '#d4af37';
+        btn.style.color = '#0a0908';
+        lbl.innerText = lang === 'en' ? 'Playing ♪' : 'უკრავს ♪';
+        playWaltzChord();
+        musicTimer = setInterval(playWaltzChord, 720);
+      } else {
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        btn.style.background = 'rgba(212, 175, 55, 0.12)';
+        btn.style.color = '#d4af37';
+        lbl.innerText = 'Chanson';
       }
     }
 
